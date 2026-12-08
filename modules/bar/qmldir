@@ -1,0 +1,34 @@
+module bar
+
+Audio 1.0 Audio.qml
+AudioPopup 1.0 AudioPopup.qml
+Backlight 1.0 Backlight.qml
+Bar 1.0 Bar.qml
+BarColors 1.0 BarColors.qml
+Battery 1.0 Battery.qml
+BatteryPopup 1.0 BatteryPopup.qml
+Cava 1.0 Cava.qml
+singleton CavaLevels 1.0 CavaLevels.qml
+Clock 1.0 Clock.qml
+Cpu 1.0 Cpu.qml
+Music 1.0 Music.qml
+MusicPopup 1.0 MusicPopup.qml
+Network 1.0 Network.qml
+NotifCard 1.0 NotifCard.qml
+Notifs 1.0 Notifs.qml
+singleton NotifServer 1.0 NotifServer.qml
+Ram 1.0 Ram.qml
+Shimmer 1.0 Shimmer.qml
+singleton SysStats 1.0 SysStats.qml
+Updates 1.0 Updates.qml
+WifiPopup 1.0 WifiPopup.qml
+singleton PlayerSelect 1.0 PlayerSelect.qml
+singleton PopupState 1.0 PopupState.qml
+singleton AudioState 1.0 AudioState.qml
+singleton UpdatesState 1.0 UpdatesState.qml
+singleton Scene 1.0 Scene.qml
+WindowTitle 1.0 WindowTitle.qml
+Workspaces 1.0 Workspaces.qml
+Launcher 1.0 Launcher.qml
+CloudBanner 1.0 CloudBanner.qml
+Cliphist 1.0 Cliphist.qml
