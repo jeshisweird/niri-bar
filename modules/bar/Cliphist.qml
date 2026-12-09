@@ -62,7 +62,10 @@ PanelWindow {
             if (tab < 0) continue
             out.push({ id: line.slice(0, tab), text: line.slice(tab + 1) })
         }
-        out.reverse()                 // newest first
+        // Newest first. cliphist list already prints id-descending, but
+        // sort anyway so this does not depend on upstream ordering (a
+        // plain reverse() here previously put the newest clip last).
+        out.sort((a, b) => parseInt(b.id, 10) - parseInt(a.id, 10))
         root.entries = out
         root.refilter()
     }
