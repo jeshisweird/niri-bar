@@ -10,6 +10,10 @@ import Quickshell.Widgets
 // line, then a flat list where the selected row is a solid accent bar with
 // inverted text.
 //
+// Modal input like Cliphist.qml: opens in normal mode (j/k move, typing
+// does nothing), `/` enters search, Esc leaves search and Esc again closes,
+// Enter launches the selected entry.
+//
 // The window reserves NO screen space (ExclusionMode.Ignore): rofi also
 // floats, and reserving space would drag all tiled windows around.
 PanelWindow {
@@ -18,6 +22,7 @@ PanelWindow {
     property bool shown: false
     property bool animating: false
     readonly property bool open: shown || animating
+    property bool searching: false
 
     property var filteredApps: []
     property int selected: 0
@@ -95,17 +100,30 @@ PanelWindow {
         exitTimer.stop()
         root.animating = false
         root.shown = true
+        root.searching = false
         searchField.text = ""
         root.refilter()
-        searchField.forceActiveFocus()
+        list.forceActiveFocus()
     }
 
     function close() {
         if (!root.open) return
         root.shown = false
+        root.searching = false
         if (root.animating) return
         root.animating = true
         exitTimer.restart()
+    }
+
+    function startSearch() {
+        root.searching = true
+        searchField.forceActiveFocus()
+    }
+
+    function stopSearch() {
+        searchField.text = ""
+        root.searching = false
+        list.forceActiveFocus()
     }
 
     // Lets the slide-up animation play before the surface collapses to 0.
@@ -301,12 +319,13 @@ PanelWindow {
                 TextEdit {
                     id: searchField
 
+                    visible: root.searching
                     Layout.fillWidth: true
                     Layout.rightMargin: 16
                     color: colors.text
                     font.family: root.mono
                     font.pointSize: 9
-                    cursorVisible: root.shown
+                    cursorVisible: root.searching
                     selectByMouse: true
                     wrapMode: TextEdit.NoWrap
                     onTextChanged: root.refilter()
@@ -328,9 +347,20 @@ PanelWindow {
                         case Qt.Key_Enter:
                             root.launchSelected(); event.accepted = true; break
                         case Qt.Key_Escape:
-                            root.close(); event.accepted = true; break
+                            root.stopSearch(); event.accepted = true; break
                         }
                     }
+                }
+
+                Text {
+                    visible: !root.searching
+                    Layout.fillWidth: true
+                    Layout.rightMargin: 16
+                    text: "j k move  ·  / search  ·  \u23CE launch  ·  esc close"
+                    color: Qt.alpha(colors.text, 0.45)
+                    font.family: root.mono
+                    font.pointSize: 9
+                    elide: Text.ElideRight
                 }
             }
 
@@ -353,8 +383,36 @@ PanelWindow {
                 spacing: 0
                 interactive: false
                 clip: true
+                focus: !root.searching
                 currentIndex: root.selected
                 model: root.filteredApps
+
+                // Normal mode: keys live here (the TextEdit only has focus
+                // while searching). Same set as Cliphist.qml, plus the
+                // launcher's PageUp/PageDown.
+                Keys.onPressed: (event) => {
+                    switch (event.key) {
+                    case Qt.Key_J:
+                        root.moveDown(); event.accepted = true; break
+                    case Qt.Key_K:
+                        root.moveUp(); event.accepted = true; break
+                    case Qt.Key_Down:
+                        root.moveDown(); event.accepted = true; break
+                    case Qt.Key_Up:
+                        root.moveUp(); event.accepted = true; break
+                    case Qt.Key_PageDown:
+                        root.pageMove(root.rowCount); event.accepted = true; break
+                    case Qt.Key_PageUp:
+                        root.pageMove(-root.rowCount); event.accepted = true; break
+                    case Qt.Key_Slash:
+                        root.startSearch(); event.accepted = true; break
+                    case Qt.Key_Return:
+                    case Qt.Key_Enter:
+                        root.launchSelected(); event.accepted = true; break
+                    case Qt.Key_Escape:
+                        root.close(); event.accepted = true; break
+                    }
+                }
 
                 delegate: Item {
                     id: row
