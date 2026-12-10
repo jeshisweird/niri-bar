@@ -53,6 +53,7 @@ time, so `shaders/cloud.frag` is shipped pre-baked as `cloud.frag.qsb`.
 3. Bind what you want. `qs ipc` addresses the running instance:
 
    ```kdl
+   Mod+B { spawn "qs" "-c" "niri-bar" "ipc" "call" "bar" "toggle"; }
    Mod+D { spawn "qs" "-c" "niri-bar" "ipc" "call" "launcher" "toggle"; }
    Mod+Shift+V { spawn "qs" "-c" "niri-bar" "ipc" "call" "launcher" "clipboard"; }
    Mod+Shift+D { spawn "qs" "-c" "niri-bar" "ipc" "call" "launcher" "cycleScene"; }
@@ -60,6 +61,11 @@ time, so `shaders/cloud.frag` is shipped pre-baked as `cloud.frag.qsb`.
 
    `cycleScene` switches the launcher banner between clouds and rain; the
    choice is remembered in `~/.local/state/qs-launcher-scene`.
+
+   `Mod+B` collapses every bar to 0 height and hands the strip back to the
+   tiling layout; the choice persists in `~/.local/state/qs-bar-hidden`, and
+   `qs -c niri-bar ipc call bar reveal` always brings it back. Hiding also
+   dismisses any open hover popup.
 
 4. Make sure nothing else owns `org.freedesktop.Notifications`. The daemon
    registers that name at startup, so dunst (or mako) has to be stopped.

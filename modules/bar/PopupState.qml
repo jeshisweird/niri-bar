@@ -17,4 +17,12 @@ Singleton {
     function closed(name) {
         if (current === name) current = ""
     }
+
+    // Close whichever popup is open. Clearing `current` is enough: each
+    // popup's Connections handler hides itself when it is no longer current.
+    // Used when the bar is hidden, otherwise a card stays floating over the
+    // desktop anchored to a widget that is no longer drawn.
+    function dismissAll() {
+        current = ""
+    }
 }

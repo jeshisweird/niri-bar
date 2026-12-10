@@ -12,13 +12,20 @@ PanelWindow {
         right: true
     }
 
-    implicitHeight: 24
+    // Hidden state (Mod+B, see BarState) collapses the height instead of
+    // unmapping: a PanelWindow that starts invisible is never instantiated,
+    // so a persisted hidden state would leave nothing to toggle back with.
+    // At 0 the surface also stops reserving its strip of the tiling layout.
+    implicitHeight: BarState.hidden ? 0 : 24
     color: "transparent"
 
     BarColors { id: colors }
 
     Rectangle {
         anchors.fill: parent
+        // Clip so nothing draws outside the strip while it is collapsing or
+        // closed; a 0-height parent with clip:false still paints its rows.
+        clip: true
         color: Qt.alpha(colors.background, 0.9)
 
         // Left: Workspaces + Window title

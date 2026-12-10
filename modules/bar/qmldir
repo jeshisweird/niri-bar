@@ -27,6 +27,7 @@ singleton PopupState 1.0 PopupState.qml
 singleton AudioState 1.0 AudioState.qml
 singleton UpdatesState 1.0 UpdatesState.qml
 singleton Scene 1.0 Scene.qml
+singleton BarState 1.0 BarState.qml
 WindowTitle 1.0 WindowTitle.qml
 Workspaces 1.0 Workspaces.qml
 Launcher 1.0 Launcher.qml

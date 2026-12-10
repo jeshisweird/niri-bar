@@ -138,4 +138,20 @@ ShellRoot {
             clip.openNow()
         }
     }
+
+    // Mod+B: collapse every bar to 0 height. Separate target from `launcher`
+    // for the same reason the launcher handler lives here: the state is a
+    // singleton shared by all per-screen bars, so no per-screen instance owns
+    // it. `reveal` is the guaranteed way back from a terminal if a press is
+    // somehow missed while hidden. It is not called `show`: in a fresh
+    // process `qs ipc call bar show` silently did nothing while toggle and
+    // hide worked, which points at a built-in show() slot shadowing the QML
+    // function in the handler's ancestry.
+    IpcHandler {
+        target: "bar"
+
+        function toggle() { BarState.toggle() }
+        function hide() { BarState.hide() }
+        function reveal() { BarState.show() }
+    }
 }
