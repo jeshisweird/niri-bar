@@ -18,14 +18,14 @@ PanelWindow {
     // At 0 the surface also stops reserving its strip of the tiling layout.
     //
     // barAnim drives both the height and the fade: 1 shown, 0 hidden, and
-    // the Behavior turns a toggle into a 220ms collapse instead of a jump.
+    // the Behavior turns a toggle into a 120ms collapse instead of a jump.
     // Deriving height from it also means a persisted hidden state starts at
     // 0 with no opening animation, since the initial binding value is set
     // before the Behavior ever sees a change.
     property real barAnim: BarState.hidden ? 0 : 1
 
     Behavior on barAnim {
-        NumberAnimation { duration: 220; easing.type: Easing.OutCubic }
+        NumberAnimation { duration: 120; easing.type: Easing.OutCubic }
     }
 
     implicitHeight: Math.round(24 * barAnim)
