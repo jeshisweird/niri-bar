@@ -36,7 +36,7 @@ Run time:
 | NetworkManager (`nmcli`, `nmtui`), `iw` | wifi name and live signal, network UI |
 | bluetuith | bluetooth from the audio popup |
 | checkupdates (pacman-contrib), yay | update count and the update popup |
-| brightnessctl or `/sys/class/backlight` | backlight widget |
+| `/sys/class/backlight` (read by `sysstats.sh`) | backlight widget |
 
 Build time only: `qt6-shadertools`, for `qsb`. Qt 6 cannot compile GLSL at run
 time, so `shaders/cloud.frag` is shipped pre-baked as `cloud.frag.qsb`.
@@ -91,7 +91,7 @@ Catppuccin Mocha so the bar still starts with no file at all.
 ```
 shell.qml                  one ShellRoot: singletons, per-screen windows, IPC routing
 modules/bar/               every widget, popup and window
-modules/bar/qmldir         8 singleton registrations
+modules/bar/qmldir         9 singleton registrations
 modules/bar/shaders/       cloud.frag (+ the baked .qsb that Qt actually loads)
 scripts/sysstats.sh        one poll: cpu, mem, swap, temp, backlight
 scripts/cava-bar.conf      cava config, raw output for the bar
@@ -101,7 +101,8 @@ scripts/bake-cloud.sh      re-bake the shader and restart quickshell
 Each window is a `Variants` block over `Quickshell.screens`, because a nested
 `PanelWindow` never maps on niri. Only one `IpcHandler` may own a target, so
 `shell.qml` holds the single `launcher` handler and routes each call to the
-instance whose screen holds the focused workspace.
+instance whose screen holds the focused workspace. The `bar` handler sits
+there too and drives the shared `BarState` singleton directly.
 
 ## License
 

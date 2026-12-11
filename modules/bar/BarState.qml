@@ -42,10 +42,21 @@ Item {
         id: file
         path: Quickshell.env("HOME") + "/.local/state/qs-bar-hidden"
         printErrors: false
-        onLoaded: {
-            if (root.userSet) return
-            const v = file.text().trim()
-            if (v === "1" || v === "0") root.hidden = (v === "1")
-        }
+        // blockAllReads so the first read is synchronous (the BarColors /
+        // CavaLevels pattern): applying the persisted value in
+        // Component.onCompleted below lands it before the bar first paints.
+        // Applied only from the async onLoaded, it arrived after a first
+        // shown frame, and with the hide animation the bar visibly flashed
+        // in and collapsed on every startup while hidden.
+        blockAllReads: true
+        onLoaded: root.applyPersisted()
     }
+
+    function applyPersisted() {
+        if (root.userSet) return
+        const v = file.text().trim()
+        if (v === "1" || v === "0") root.hidden = (v === "1")
+    }
+
+    Component.onCompleted: root.applyPersisted()
 }
